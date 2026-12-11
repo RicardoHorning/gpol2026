@@ -4,45 +4,22 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Jornada de Treinamento | Gestão da Produção, Operações e Logística — SENAI</title>
-  <!-- Tailwind CSS via CDN para layout responsivo e design moderno -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Fonte Inter -->
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
-    body {
-      font-family: 'Inter', sans-serif;
-    }
-
-    .fade-in {
-      animation: fadeIn 0.2s ease-out;
-    }
-
-    @keyframes fadeIn {
-      from {
-        opacity: 0;
-        transform: translateY(4px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    /* Oculta controles interativos e barras ao imprimir ou salvar em PDF */
+    body { font-family: 'Inter', sans-serif; }
+    .fade-in { animation: fadeIn 0.2s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
     @media print {
-      .no-print {
-        display: none !important;
-      }
-      body {
-        background: #ffffff !important;
-      }
+      .no-print { display: none !important; }
+      body { background: #fff !important; }
     }
   </style>
 </head>
 <body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col">
 
-  <!-- CABEÇALHO INSTITUCIONAL E NAVEGAÇÃO PRINCIPAL -->
-  <header class="bg-gradient-to-r from-[#002855] via-[#004785] to-[#0066B3] text-white shadow-md sticky top-0 z-30 no-print">
+  <!-- CABEÇALHO -->
+  <header class="bg-gradient-to-r from-[#002855] via-[#004785] to-[#0066B3] text-white shadow-md sticky top-0 z-30">
     <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
       <div class="flex items-center gap-3">
         <div class="bg-white text-[#004785] font-black px-3 py-1.5 rounded-xl text-sm sm:text-base tracking-wider shadow-xs">
@@ -58,38 +35,37 @@
         </div>
       </div>
 
-      <nav aria-label="Navegação principal" class="flex flex-wrap items-center gap-2">
-        <button type="button" onclick="setMainView('aluno')" id="navBtnAluno"
-          class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-white text-[#004785] shadow cursor-pointer transition">
+      <div class="flex flex-wrap items-center gap-2">
+        <button onclick="setMainView('aluno')" id="navBtnAluno"
+          class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-white text-[#004785] shadow cursor-pointer">
           Trilhas &amp; Quiz
         </button>
-        <button type="button" onclick="setMainView('diploma')" id="navBtnDiploma"
-          class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-white/15 hover:bg-white/25 text-white cursor-pointer transition">
+        <button onclick="setMainView('diploma')" id="navBtnDiploma"
+          class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-white/15 hover:bg-white/25 text-white cursor-pointer">
           Meu Desempenho
         </button>
-        <button type="button" onclick="setMainView('professor')" id="navBtnProfessor"
-          class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-amber-300 hover:bg-amber-200 text-slate-950 cursor-pointer transition">
+        <button onclick="setMainView('professor')" id="navBtnProfessor"
+          class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-amber-300 hover:bg-amber-200 text-slate-950 cursor-pointer">
           Aba do Professor
         </button>
-      </nav>
+      </div>
     </div>
   </header>
 
   <main class="max-w-6xl w-full mx-auto px-4 py-5 flex-1 space-y-5">
 
-    <!-- IDENTIFICAÇÃO DO APRENDIZ POR TURMA, CHAMADA E SENHA PESSOAL -->
-    <section id="alunoIdentificacaoBox" class="bg-white rounded-2xl p-4 sm:p-5 shadow-xs border border-slate-200 no-print">
+    <!-- IDENTIFICAÇÃO PELA LISTA DE CHAMADA + SENHA PESSOAL -->
+    <section id="alunoIdentificacaoBox" class="bg-white rounded-2xl p-4 sm:p-5 shadow-xs border border-slate-200">
       <div id="alunoFormView" class="space-y-3">
         <div>
           <h2 class="text-base sm:text-lg font-extrabold text-[#003366]">Identificação do Aprendiz</h2>
           <p class="text-xs text-slate-500">
-            Selecione sua turma e seu nome na chamada. No primeiro acesso, crie uma senha pessoal (mínimo 4 caracteres) para proteger seu acesso.
+            Selecione a sua turma e o seu nome na chamada. No primeiro acesso, crie uma senha pessoal para proteger a sua identificação.
           </p>
         </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
           <div>
-            <label for="selectTurma" class="block text-xs font-bold text-slate-700 mb-1">1. Turma *</label>
+            <label class="block text-xs font-bold text-slate-700 mb-1">1. Turma *</label>
             <select id="selectTurma" onchange="atualizarListaAlunos()"
               class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-[#004785] outline-none">
               <option value="">Selecione a turma...</option>
@@ -99,7 +75,7 @@
           </div>
 
           <div>
-            <label for="selectAluno" class="block text-xs font-bold text-slate-700 mb-1">2. Nome na Chamada *</label>
+            <label class="block text-xs font-bold text-slate-700 mb-1">2. Nome na Chamada *</label>
             <select id="selectAluno" onchange="atualizarEstadoSenhaAluno()" disabled
               class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-[#004785] outline-none disabled:bg-slate-100">
               <option value="">Selecione seu nome...</option>
@@ -107,28 +83,22 @@
           </div>
 
           <div>
-            <label for="inputSenhaAluno" id="labelSenhaAluno" class="block text-xs font-bold text-slate-700 mb-1">
-              3. Senha Pessoal *
-            </label>
+            <label class="block text-xs font-bold text-slate-700 mb-1">3. Senha Pessoal *</label>
             <input type="password" id="inputSenhaAluno" placeholder="Mínimo 4 caracteres"
               onkeydown="if(event.key==='Enter') autenticarAluno()"
               class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-[#004785] outline-none" />
+            <p id="dicaSenhaAluno" class="text-[11px] text-slate-500 mt-1">Escolha turma e nome para definir ou validar a senha.</p>
           </div>
 
           <div class="flex flex-col justify-end">
-            <button type="button" id="btnEntrarAluno" onclick="autenticarAluno()"
-              class="w-full px-4 py-2.5 rounded-xl bg-[#004785] hover:bg-[#003366] text-white font-extrabold text-xs sm:text-sm shadow cursor-pointer transition">
+            <button onclick="autenticarAluno()" id="btnEntrarAluno"
+              class="px-4 py-2.5 rounded-xl bg-[#004785] hover:bg-[#003366] text-white font-extrabold text-xs sm:text-sm shadow cursor-pointer w-full">
               Entrar na Jornada
             </button>
           </div>
         </div>
-
-        <p id="dicaSenhaAluno" class="text-xs text-slate-500">
-          Escolha turma e nome na chamada para criar ou validar sua senha pessoal.
-        </p>
       </div>
 
-      <!-- Resumo quando o aluno está autenticado -->
       <div id="alunoResumoLogado" class="hidden flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div class="space-y-1">
           <div class="flex flex-wrap items-center gap-2">
@@ -137,39 +107,38 @@
             <span id="resumoTurma" class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-xs font-bold"></span>
             <span id="resumoMedia" class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-black">Média: —</span>
           </div>
-          <p class="text-xs text-slate-500">Sessão ativa neste dispositivo com trilhas compartilhadas entre as turmas.</p>
+          <p class="text-xs text-slate-500">Sessão ativa neste navegador com trilhas compartilhadas entre as turmas.</p>
         </div>
-
-        <button type="button" onclick="sairAluno()"
-          class="self-start sm:self-center px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs cursor-pointer transition">
+        <button onclick="sairAluno()"
+          class="self-start sm:self-center px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs cursor-pointer">
           Sair / Trocar Aluno
         </button>
       </div>
     </section>
 
-    <!-- ABA 1: TRILHAS & QUIZ -->
+    <!-- VISÃO DO ALUNO: 3 TRILHAS -->
     <section id="viewAluno" class="fade-in space-y-4">
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 no-print" id="abasTrilhas"></div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5" id="abasTrilhas"></div>
       <div id="trilhaConteudoAtivo" class="space-y-4"></div>
     </section>
 
-    <!-- ABA 2: MEU DESEMPENHO -->
+    <!-- VISÃO DO ALUNO: DESEMPENHO & COMPROVANTE DE CONCLUSÃO -->
     <section id="viewDiploma" class="hidden fade-in space-y-4">
       <div id="boletimCertificadoCard" class="bg-white rounded-2xl p-5 sm:p-6 shadow-xs border-2 border-[#004785] space-y-4"></div>
     </section>
 
-    <!-- ABA 3: ABA DO PROFESSOR -->
-    <section id="viewProfessor" class="hidden fade-in space-y-4 no-print">
+    <!-- VISÃO DO PROFESSOR -->
+    <section id="viewProfessor" class="hidden fade-in space-y-4">
       <div id="professorLoginBox" class="bg-white rounded-2xl p-5 sm:p-6 shadow-xs border border-slate-200 max-w-lg mx-auto space-y-3">
         <h2 class="text-lg font-extrabold text-[#003366]">Acesso do Professor</h2>
         <p class="text-xs text-slate-500">
-          Digite a senha do professor para configurar títulos, links do YouTube, cursos do SENAI Play e pasta do Google Drive.
+          Gerencie os links dos vídeos no YouTube, cursos no SENAI Play e pastas do Google Drive para envio dos certificados.
         </p>
         <input type="password" id="inputSenhaProf" placeholder="Digite a senha do professor"
           onkeydown="if(event.key==='Enter') entrarProfessor()"
           class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-[#004785]" />
-        <button type="button" onclick="entrarProfessor()"
-          class="w-full py-2.5 rounded-xl bg-[#004785] hover:bg-[#003366] text-white font-extrabold text-sm cursor-pointer transition">
+        <button onclick="entrarProfessor()"
+          class="w-full py-2.5 rounded-xl bg-[#004785] hover:bg-[#003366] text-white font-extrabold text-sm cursor-pointer">
           Entrar na Aba do Professor
         </button>
       </div>
@@ -178,19 +147,19 @@
         <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-xs border border-slate-200 flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 class="text-base sm:text-lg font-extrabold text-[#003366]">Configuração das 3 Trilhas (YouTube • SENAI Play • Drive)</h2>
-            <p class="text-xs text-slate-500">As trilhas são compartilhadas entre as turmas e normalizam links e QR Codes automaticamente.</p>
+            <p class="text-xs text-slate-500">As trilhas são compartilhadas entre as turmas e atualizam links e QR Codes.</p>
           </div>
           <div class="flex flex-wrap gap-2">
-            <button type="button" onclick="salvarConfigProfessor()"
-              class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs cursor-pointer transition">
+            <button onclick="salvarConfigProfessor()"
+              class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs cursor-pointer">
               Salvar Configurações
             </button>
-            <button type="button" onclick="abrirModalSenhaProfessor()"
-              class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs cursor-pointer transition">
+            <button onclick="alterarSenhaProfessor()"
+              class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs cursor-pointer">
               Alterar Senha
             </button>
-            <button type="button" onclick="sairProfessor()"
-              class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs cursor-pointer transition">
+            <button onclick="sairProfessor()"
+              class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs cursor-pointer">
               Sair
             </button>
           </div>
@@ -202,51 +171,23 @@
 
   </main>
 
-  <!-- MODAL DE AVISO -->
-  <div id="avisoModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4 no-print">
+  <!-- MODAL SIMPLES DE AVISO -->
+  <div id="avisoModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-xl border border-slate-200 space-y-3 fade-in">
       <h3 id="avisoTitulo" class="text-base font-extrabold text-[#003366]">Aviso</h3>
       <p id="avisoTexto" class="text-xs sm:text-sm text-slate-700 leading-relaxed"></p>
       <div class="flex justify-end">
-        <button type="button" onclick="fecharAviso()"
-          class="px-4 py-2 rounded-xl bg-[#004785] hover:bg-[#003366] text-white font-bold text-xs cursor-pointer transition">
+        <button onclick="fecharAviso()" class="px-4 py-2 rounded-xl bg-[#004785] text-white font-bold text-xs cursor-pointer">
           OK
         </button>
       </div>
     </div>
   </div>
 
-  <!-- MODAL PARA ALTERAR SENHA DO PROFESSOR -->
-  <div id="senhaModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4 no-print">
-    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-xl border border-slate-200 space-y-3 fade-in">
-      <h3 class="text-base font-extrabold text-[#003366]">Alterar Senha do Professor</h3>
-      <p class="text-xs text-slate-600">Informe a nova senha do professor (mínimo de 4 caracteres).</p>
-      <input type="password" id="inputNovaSenhaProf" placeholder="Nova senha (mínimo 4 caracteres)"
-        onkeydown="if(event.key==='Enter') confirmarNovaSenhaProfessor()"
-        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-[#004785]" />
-      <p id="erroNovaSenhaProf" class="hidden text-xs font-bold text-rose-600">A senha deve ter pelo menos 4 caracteres.</p>
-      <div class="flex justify-end gap-2">
-        <button type="button" onclick="fecharModalSenhaProfessor()"
-          class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs cursor-pointer">
-          Cancelar
-        </button>
-        <button type="button" onclick="confirmarNovaSenhaProfessor()"
-          class="px-4 py-2 rounded-xl bg-[#004785] hover:bg-[#003366] text-white font-bold text-xs cursor-pointer">
-          Salvar Senha
-        </button>
-      </div>
-    </div>
-  </div>
-
   <script>
-    const STORAGE_KEY = "senai_gpol_3trilhas_github_v3";
-    const SENHA_PROFESSOR_PADRAO = "SENAI2026";
+    const STORAGE_KEY = "senai_gpol2026_github_v3";
     const DRIVE_PADRAO = "https://drive.google.com/drive/folders/1Rd7ZTqv8DqfS0lR5qTFWQI6nQrYtNbuY?usp=sharing";
 
-    /**
-     * Normaliza URLs removendo protocolos duplicados (ex.: https://https://)
-     * e garantindo o prefixo https:// quando necessário.
-     */
     function normalizarUrl(url, fallback = "") {
       let limpo = (url || "").trim();
       if (!limpo) return fallback;
@@ -259,9 +200,7 @@
       return limpo;
     }
 
-    // Listas oficiais de chamada:
-    // APB-V-G00270/2025: 17 alunos (Vitória Alves Olinda removida)
-    // APB-V-G00220/2026: 25 alunos
+    // Turma 270 (sem Vitória Alves Olinda) e Turma 220
     const CHAMADA_TURMAS = {
       "APB-V-G00270/2025": [
         "Amanda dos Santos Queiroz",
@@ -311,22 +250,22 @@
       ]
     };
 
-    // 3 trilhas compartilhadas entre todas as turmas
+    // Links dos vídeos no YouTube e cursos do SENAI Play (Jornadas 1, 2 e 3)
     const TRILHAS_BASE = [
       {
         id: "trilha_1",
         abaTitulo: "Trilha 1",
         titulo: "Trilha 1: Fundamentos, Cadeia de Suprimentos e Sistemas Produtivos",
-        temas: "Temas 1, 2 e 6 — Processos, Cadeia de Suprimentos & Fluxos, Sistemas Produtivos",
-        resumo: "Compreenda entradas, transformação e saídas, os fluxos da cadeia de suprimentos e as características dos sistemas produtivos.",
-        videoUrl: "https://www.youtube.com/watch?v=9ZhWYyTuEBE",
+        temas: "Temas 1, 2 e 6 — Processos, Cadeia & Fluxos, Sistemas Produtivos",
+        resumo: "Entenda como entradas viram entregas de valor, como os fluxos conectam a cadeia e como cada sistema produtivo funciona na prática.",
+        videoUrl: "https://youtu.be/f8vyxulH7_w",
         cursoNome: "Curso SENAI Play — Jornada 1",
         cursoUrl: "https://play.senai.br/curso/9fa6d423-34b9-11f0-8b99-96b9b09bc812",
         driveUrl: DRIVE_PADRAO,
         questoes: [
           {
             id: "t1q1",
-            pergunta: "Em um processo organizacional, qual é a sequência básica de operação?",
+            pergunta: "Em um processo organizacional, o que compõe a sequência básica de operação?",
             opcoes: [
               "Entrada (insumos/informações), Transformação (processamento) e Saída (produto/serviço).",
               "Apenas venda final e emissão de nota fiscal.",
@@ -339,42 +278,42 @@
             id: "t1q2",
             pergunta: "Na cadeia de suprimentos, qual é a importância do fluxo de informação?",
             opcoes: [
-              "Ele é dispensável se o transporte já iniciou.",
+              "Ele é dispensável se o caminhão já saiu.",
               "Ele alinha pedidos, prazos, status e estoques para que o fluxo físico ocorra sem falhas ou atrasos.",
               "Ele substitui a conferência física dos materiais."
             ],
             correta: 1,
-            explicacao: "A informação correta coordena fornecedores, produção, distribuição e clientes."
+            explicacao: "A informação correta coordena fornecedores, produção, logística e clientes."
           },
           {
             id: "t1q3",
             pergunta: "Qual característica define melhor a produção em lotes?",
             opcoes: [
               "Fabricação de quantidades agrupadas de um item, exigindo preparação/ajuste (setup) entre lotes diferentes.",
-              "Produção única e exclusiva sem repetição nem programação.",
+              "Produção única e exclusiva apenas após pedido personalizado sem repetição.",
               "Ausência total de programação ou controle de tempo."
             ],
             correta: 0,
-            explicacao: "Na produção em lotes, os itens são agrupados e os postos passam por preparação entre diferentes lotes."
+            explicacao: "Na produção em lotes, os itens são agrupados e a linha ou posto passa por ajustes entre diferentes lotes."
           },
           {
             id: "t1q4",
             pergunta: "Em um sistema puxado (como Just-in-Time), o que dispara a produção ou reposição?",
             opcoes: [
               "A demanda real do próximo processo ou cliente.",
-              "A ocupação máxima do estoque sem critério.",
-              "A falta de comunicação entre setores."
+              "A vontade de encher o galpão ao máximo.",
+              "A falta de comunicação entre os setores."
             ],
             correta: 0,
-            explicacao: "Sistemas puxados produzem ou repõem conforme o consumo real, reduzindo excessos de estoque."
+            explicacao: "Sistemas puxados produzem/repõem conforme o consumo real, reduzindo excessos de estoque."
           },
           {
             id: "t1q5",
             pergunta: "Qual combinação representa indicadores essenciais na gestão de produção e operações?",
             opcoes: [
               "Prazo, qualidade, custo e produtividade.",
-              "Apenas cor da embalagem e layout visual.",
-              "Quantidade de arquivos digitais."
+              "Apenas cor da embalagem e tamanho da sala.",
+              "Número de curtidas em redes sociais."
             ],
             correta: 0,
             explicacao: "Entregar no prazo, com qualidade, custo controlado e boa produtividade sustenta a operação."
@@ -386,33 +325,33 @@
         abaTitulo: "Trilha 2",
         titulo: "Trilha 2: Recebimento, Armazenagem e Gestão de Estoques",
         temas: "Temas 3 e 4 — Conferência, Endereçamento, Inventário, FIFO, FEFO e Curva ABC",
-        resumo: "Aplique conferência no recebimento, endereçamento, inventário e regras de giro (FIFO e FEFO) com apoio da Curva ABC.",
-        videoUrl: "https://www.youtube.com/watch?v=9ZhWYyTuEBE",
+        resumo: "Aprenda a conferir materiais na chegada, organizar e endereçar o estoque, realizar inventário e aplicar FIFO, FEFO e Curva ABC.",
+        videoUrl: "https://www.youtube.com/watch?v=vTnLg28B5pg",
         cursoNome: "Logística 4.0 na Cadeia de Suprimentos (SENAI Play)",
         cursoUrl: "https://play.senai.br/curso/logistica-4.0-na-cadeia-de-suprimentos",
         driveUrl: DRIVE_PADRAO,
         questoes: [
           {
             id: "t2q1",
-            pergunta: "No recebimento de materiais, qual é a prática correta após a descarga?",
+            pergunta: "No recebimento de materiais, qual é uma boa prática fundamental após a descarga?",
             opcoes: [
-              "Guardar direto sem comparar com pedido ou nota fiscal.",
+              "Guardar direto sem olhar nota fiscal ou pedido.",
               "Conferir quantidades, condições físicas/integridade e aderência ao pedido/nota fiscal, registrando divergências.",
               "Misturar itens avariados com itens íntegros sem identificação."
             ],
             correta: 1,
-            explicacao: "A conferência evita que divergências de quantidade ou avarias entrem no estoque sem registro."
+            explicacao: "A conferência evita que erros de quantidade ou avarias entrem no estoque como se estivessem corretos."
           },
           {
             id: "t2q2",
-            pergunta: "Qual é a principal vantagem do endereçamento correto na armazenagem?",
+            pergunta: "Qual é a principal vantagem do endereçamento correto no almoxarifado?",
             opcoes: [
-              "Localizar itens com rapidez e precisão, reduzindo tempo de busca e erros de separação.",
-              "Permitir que cada pessoa guarde materiais onde achar melhor.",
+              "Localizar os itens com rapidez e precisão, reduzindo tempo de busca e erros de separação.",
+              "Permitir que cada pessoa esconda materiais onde achar melhor.",
               "Eliminar a necessidade de inventário."
             ],
             correta: 0,
-            explicacao: "O endereçamento organiza onde cada item está alocado, agilizando armazenagem, inventário e expedição."
+            explicacao: "O endereçamento padroniza onde cada item fica, agilizando armazenagem, inventário e expedição."
           },
           {
             id: "t2q3",
@@ -420,7 +359,7 @@
             opcoes: [
               "FEFO (primeiro que vence, primeiro que sai).",
               "Guardar sempre atrás dos itens mais novos.",
-              "Selecionar o item apenas pela proximidade da porta."
+              "Escolher o item apenas pela cor da caixa."
             ],
             correta: 0,
             explicacao: "O FEFO prioriza a saída dos itens com validade mais próxima para evitar perdas por vencimento."
@@ -429,23 +368,23 @@
             id: "t2q4",
             pergunta: "Qual é a diferença prática entre FIFO e FEFO?",
             opcoes: [
-              "FIFO considera a ordem de entrada (primeiro que entra, primeiro que sai); FEFO considera o prazo de validade.",
-              "São regras idênticas sem diferença prática.",
-              "FIFO se aplica apenas ao transporte rodoviário."
+              "FIFO baseia-se na ordem de entrada (primeiro que entra, primeiro que sai); FEFO baseia-se no prazo de validade.",
+              "São exatamente a mesma regra sem diferença.",
+              "FIFO só vale para transporte rodoviário."
             ],
             correta: 0,
-            explicacao: "FIFO segue a ordem cronológica de entrada; FEFO segue a data de vencimento."
+            explicacao: "FIFO considera a ordem cronológica de entrada; FEFO considera o vencimento do lote."
           },
           {
             id: "t2q5",
-            pergunta: "Na Curva ABC de estoque, como devem ser tratados os itens classificados como 'A'?",
+            pergunta: "Na Curva ABC de estoque, como costumam ser tratados os itens classificados como 'A'?",
             opcoes: [
-              "Com maior atenção e controle mais rigoroso por seu maior impacto/valor.",
-              "Sem qualquer contagem ou critério de prioridade.",
-              "Apenas ao final do ano letivo."
+              "Com maior atenção e controle mais rigoroso por seu alto impacto/valor.",
+              "Sem nenhum tipo de contagem ou acompanhamento.",
+              "Apenas no fim do ano, sem prioridade."
             ],
             correta: 0,
-            explicacao: "Itens da classe A exigem controle mais próximo devido ao maior impacto financeiro ou operacional."
+            explicacao: "A Curva ABC ajuda a concentrar maior rigor de controle nos itens de maior impacto (classe A)."
           }
         ]
       },
@@ -454,8 +393,8 @@
         abaTitulo: "Trilha 3",
         titulo: "Trilha 3: Expedição, Transportes, Distribuição e Operação 5.0",
         temas: "Tema 5 — Separação, Embalagem, Expedição, Transporte, Distribuição e Operação 5.0",
-        resumo: "Integre separação, embalagem, conferência na expedição, transporte/distribuição e os princípios da Operação 5.0.",
-        videoUrl: "https://www.youtube.com/watch?v=9ZhWYyTuEBE",
+        resumo: "Veja como fechar o ciclo com separação, embalagem e conferência na expedição, transporte/distribuição e visão da Operação 5.0.",
+        videoUrl: "https://youtu.be/9ZhWYyTuEBE",
         cursoNome: "Logística 4.0 e o Futuro: Digital Twin e Metaverso (SENAI Play)",
         cursoUrl: "https://play.senai.br/curso/logistica-4.0-e-o-futuro:-digital-twin-e-metaverso",
         driveUrl: DRIVE_PADRAO,
@@ -465,55 +404,55 @@
             pergunta: "O que faz parte de uma expedição organizada antes do carregamento?",
             opcoes: [
               "Separação correta dos itens, embalagem adequada, conferência final e documentação/etiquetagem.",
-              "Carregar o veículo sem conferência prévia.",
-              "Separar o pedido somente após reclamação do cliente."
+              "Jogar os produtos no caminhão sem conferência.",
+              "Esperar o cliente reclamar para separar o pedido."
             ],
             correta: 0,
-            explicacao: "Separação, embalagem adequada, conferência e documentação evitam avarias, trocas e devoluções."
+            explicacao: "A conferência e a embalagem adequadas na expedição reduzem avarias, trocas e devoluções."
           },
           {
             id: "t3q2",
-            pergunta: "O que deve ser avaliado no planejamento de transportes e distribuição?",
+            pergunta: "O que deve ser avaliado ao escolher ou planejar o transporte e a distribuição?",
             opcoes: [
               "Prazo/urgência, distância, características da carga, segurança e custo.",
-              "Apenas a cor do veículo.",
-              "Apenas o dia da semana sem considerar rota ou carga."
+              "Apenas a cor da cabine do veículo.",
+              "Apenas o dia da semana, sem olhar rota ou carga."
             ],
             correta: 0,
-            explicacao: "A distribuição equilibrada avalia prazo, segurança, características da carga e custo."
+            explicacao: "A distribuição eficiente equilibra nível de serviço (prazo e integridade) com custo logístico."
           },
           {
             id: "t3q3",
             pergunta: "Qual é o impacto de um erro na expedição para a cadeia como um todo?",
             opcoes: [
               "Gera retrabalho, atraso na entrega, custos extras e perda de confiança do cliente.",
-              "Não impacta nenhuma etapa seguinte.",
-              "Aumenta automaticamente a produtividade da linha."
+              "Não afeta nenhuma outra etapa do processo.",
+              "Aumenta automaticamente a produtividade da fábrica."
             ],
             correta: 0,
-            explicacao: "Falhas na expedição comprometem a experiência do cliente e exigem retrabalho."
+            explicacao: "Falhas na ponta da expedição comprometem todo o esforço anterior de produção e estoque."
           },
           {
             id: "t3q4",
             pergunta: "No contexto do Desafio Operação 5.0, qual papel continua sendo central?",
             opcoes: [
-              "As pessoas atuando com pensamento crítico, colaboração, segurança e uso inteligente de dados e tecnologia.",
+              "O ser humano, atuando com raciocínio crítico, colaboração, segurança e uso inteligente de dados e tecnologias.",
               "A eliminação completa de qualquer decisão humana.",
-              "Apenas registrar dados sem analisar o processo."
+              "Apenas digitar dados sem analisar o processo."
             ],
             correta: 0,
-            explicacao: "A Operação 5.0 combina dados e tecnologias com o protagonismo humano, qualidade e segurança."
+            explicacao: "A Operação 5.0 une tecnologia e dados ao protagonismo humano, foco em qualidade e sustentabilidade."
           },
           {
             id: "t3q5",
             pergunta: "Quando uma entrega logística pode ser considerada bem-sucedida?",
             opcoes: [
-              "Quando o item certo chega no local certo, na quantidade certa, em boas condições e no prazo combinado.",
+              "Quando o item correto chega no local certo, na quantidade certa, em boas condições e no prazo combinado.",
               "Quando chega atrasado, mas com nota fiscal.",
-              "Quando chega com avaria, mas com frete reduzido."
+              "Quando chega com avaria, mas o frete foi barato."
             ],
             correta: 0,
-            explicacao: "Entrega com qualidade exige item certo, local certo, quantidade certa, integridade e prazo."
+            explicacao: "Qualidade logística significa entregar o item certo, no lugar certo, nas condições certas e no prazo."
           }
         ]
       }
@@ -527,9 +466,13 @@
       };
     }
 
-    function criarEstadoPadrao() {
-      return {
-        senhaProfessor: SENHA_PROFESSOR_PADRAO,
+    function chaveAluno(turma, nome) {
+      return `${turma}::${nome}`;
+    }
+
+    function loadState() {
+      const defaults = {
+        senhaProfessor: "SENAI2026",
         professorLogado: false,
         activeTrilhaId: "trilha_1",
         alunoAtivo: null,
@@ -544,77 +487,29 @@
           driveUrl: t.driveUrl
         }))
       };
-    }
 
-    /**
-     * Carrega o estado do localStorage de forma defensiva para nunca travar o acesso
-     * caso haja dados corrompidos ou antigos.
-     */
-    function loadState() {
-      const defaults = criarEstadoPadrao();
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return defaults;
-
         const parsed = JSON.parse(raw);
-        if (!parsed || typeof parsed !== "object") {
-          localStorage.removeItem(STORAGE_KEY);
-          return defaults;
-        }
-
-        const senhaProf = (typeof parsed.senhaProfessor === "string" && parsed.senhaProfessor.trim().length >= 4)
-          ? parsed.senhaProfessor.trim()
-          : SENHA_PROFESSOR_PADRAO;
-
-        const activeTrilha = TRILHAS_BASE.some(t => t.id === parsed.activeTrilhaId)
-          ? parsed.activeTrilhaId
-          : "trilha_1";
-
-        const credenciais = (parsed.credenciaisAlunos && typeof parsed.credenciaisAlunos === "object")
-          ? parsed.credenciaisAlunos
-          : {};
-
-        const progressos = (parsed.progressoPorAluno && typeof parsed.progressoPorAluno === "object")
-          ? parsed.progressoPorAluno
-          : {};
-
-        let alunoValido = null;
-        if (parsed.alunoAtivo && typeof parsed.alunoAtivo === "object") {
-          const t = parsed.alunoAtivo.turma;
-          const n = parsed.alunoAtivo.nome;
-          if (CHAMADA_TURMAS[t] && CHAMADA_TURMAS[t].includes(n)) {
-            alunoValido = { turma: t, nome: n };
-          }
-        }
-
-        const configs = TRILHAS_BASE.map(tb => {
-          const saved = Array.isArray(parsed.trilhasConfig)
-            ? parsed.trilhasConfig.find(x => x && x.id === tb.id) || {}
-            : {};
-          return {
-            id: tb.id,
-            titulo: (typeof saved.titulo === "string" && saved.titulo.trim()) ? saved.titulo.trim() : tb.titulo,
-            videoUrl: normalizarUrl(saved.videoUrl, tb.videoUrl),
-            cursoNome: (typeof saved.cursoNome === "string" && saved.cursoNome.trim()) ? saved.cursoNome.trim() : tb.cursoNome,
-            cursoUrl: normalizarUrl(saved.cursoUrl, tb.cursoUrl),
-            driveUrl: normalizarUrl(saved.driveUrl, tb.driveUrl)
-          };
-        });
-
         return {
-          senhaProfessor: senhaProf,
-          professorLogado: Boolean(parsed.professorLogado),
-          activeTrilhaId: activeTrilha,
-          alunoAtivo: alunoValido,
-          credenciaisAlunos: credenciais,
-          progressoPorAluno: progressos,
-          trilhasConfig: configs
+          ...defaults,
+          ...parsed,
+          credenciaisAlunos: parsed.credenciaisAlunos || {},
+          progressoPorAluno: parsed.progressoPorAluno || {},
+          trilhasConfig: TRILHAS_BASE.map(tb => {
+            const saved = (parsed.trilhasConfig || []).find(x => x.id === tb.id) || {};
+            return {
+              id: tb.id,
+              titulo: (saved.titulo && saved.titulo.trim()) || tb.titulo,
+              videoUrl: normalizarUrl(saved.videoUrl, tb.videoUrl),
+              cursoNome: (saved.cursoNome && saved.cursoNome.trim()) || tb.cursoNome,
+              cursoUrl: normalizarUrl(saved.cursoUrl, tb.cursoUrl),
+              driveUrl: normalizarUrl(saved.driveUrl, tb.driveUrl)
+            };
+          })
         };
-      } catch (err) {
-        console.warn("Falha ao ler localStorage; restaurando estado padrão:", err);
-        try {
-          localStorage.removeItem(STORAGE_KEY);
-        } catch (_) {}
+      } catch (_) {
         return defaults;
       }
     }
@@ -624,27 +519,16 @@
     function saveState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (err) {
-        console.warn("Falha ao gravar localStorage:", err);
-      }
-    }
-
-    function chaveAluno(turma, nome) {
-      return `${turma}::${nome}`;
+      } catch (_) {}
     }
 
     function getProgressoAtivo() {
       if (!state.alunoAtivo) return progressoVazio();
       const k = chaveAluno(state.alunoAtivo.turma, state.alunoAtivo.nome);
-      if (!state.progressoPorAluno[k] || typeof state.progressoPorAluno[k] !== "object") {
+      if (!state.progressoPorAluno[k]) {
         state.progressoPorAluno[k] = progressoVazio();
       }
-      const p = state.progressoPorAluno[k];
-      return {
-        trilha_1: { ...progressoVazio().trilha_1, ...(p.trilha_1 || {}) },
-        trilha_2: { ...progressoVazio().trilha_2, ...(p.trilha_2 || {}) },
-        trilha_3: { ...progressoVazio().trilha_3, ...(p.trilha_3 || {}) }
-      };
+      return state.progressoPorAluno[k];
     }
 
     function esc(str) {
@@ -683,7 +567,7 @@
     function calcularMediaGeral() {
       if (!state.alunoAtivo) return null;
       const prog = getProgressoAtivo();
-      const notas = TRILHAS_BASE.map(t => prog[t.id]?.nota).filter(n => typeof n === "number" && !Number.isNaN(n));
+      const notas = TRILHAS_BASE.map(t => prog[t.id]?.nota).filter(n => typeof n === "number");
       if (notas.length === 0) return null;
       const soma = notas.reduce((acc, n) => acc + n, 0);
       return Number((soma / TRILHAS_BASE.length).toFixed(1));
@@ -697,16 +581,16 @@
       const btnA = document.getElementById("navBtnAluno");
       const btnD = document.getElementById("navBtnDiploma");
 
-      btnA.className = "px-3.5 py-2 rounded-xl text-xs font-extrabold bg-white/15 hover:bg-white/25 text-white cursor-pointer transition";
-      btnD.className = "px-3.5 py-2 rounded-xl text-xs font-extrabold bg-white/15 hover:bg-white/25 text-white cursor-pointer transition";
+      btnA.className = "px-3.5 py-2 rounded-xl text-xs font-extrabold bg-white/15 hover:bg-white/25 text-white cursor-pointer";
+      btnD.className = "px-3.5 py-2 rounded-xl text-xs font-extrabold bg-white/15 hover:bg-white/25 text-white cursor-pointer";
 
       if (view === "aluno") {
         document.getElementById("viewAluno").classList.remove("hidden");
-        btnA.className = "px-3.5 py-2 rounded-xl text-xs font-extrabold bg-white text-[#004785] shadow cursor-pointer transition";
+        btnA.className = "px-3.5 py-2 rounded-xl text-xs font-extrabold bg-white text-[#004785] shadow cursor-pointer";
         renderTrilhas();
       } else if (view === "diploma") {
         document.getElementById("viewDiploma").classList.remove("hidden");
-        btnD.className = "px-3.5 py-2 rounded-xl text-xs font-extrabold bg-white text-[#004785] shadow cursor-pointer transition";
+        btnD.className = "px-3.5 py-2 rounded-xl text-xs font-extrabold bg-white text-[#004785] shadow cursor-pointer";
         renderBoletim();
       } else if (view === "professor") {
         document.getElementById("viewProfessor").classList.remove("hidden");
@@ -714,7 +598,6 @@
       }
     }
 
-    // IDENTIFICAÇÃO POR CHAMADA E SENHA PESSOAL DO ALUNO
     function atualizarListaAlunos() {
       const turma = document.getElementById("selectTurma").value;
       const selAluno = document.getElementById("selectAluno");
@@ -727,10 +610,10 @@
       }
 
       selAluno.disabled = false;
-      CHAMADA_TURMAS[turma].forEach((nome, idx) => {
+      CHAMADA_TURMAS[turma].forEach(nome => {
         const opt = document.createElement("option");
         opt.value = nome;
-        opt.textContent = `${idx + 1}. ${nome}`;
+        opt.textContent = nome;
         selAluno.appendChild(opt);
       });
 
@@ -740,32 +623,25 @@
     function atualizarEstadoSenhaAluno() {
       const turma = document.getElementById("selectTurma").value;
       const nome = document.getElementById("selectAluno").value;
-      const labelSenha = document.getElementById("labelSenhaAluno");
-      const inputSenha = document.getElementById("inputSenhaAluno");
-      const btn = document.getElementById("btnEntrarAluno");
       const dica = document.getElementById("dicaSenhaAluno");
+      const btn = document.getElementById("btnEntrarAluno");
+      const inputSenha = document.getElementById("inputSenhaAluno");
 
       if (!turma || !nome) {
-        labelSenha.textContent = "3. Senha Pessoal *";
-        inputSenha.placeholder = "Mínimo 4 caracteres";
+        dica.textContent = "Escolha turma e nome para definir ou validar a senha.";
         btn.textContent = "Entrar na Jornada";
-        dica.textContent = turma
-          ? `Turma ${turma} selecionada. Escolha seu nome na chamada.`
-          : "Escolha turma e nome na chamada para criar ou validar sua senha pessoal.";
         return;
       }
 
       const k = chaveAluno(turma, nome);
       if (state.credenciaisAlunos[k]) {
-        labelSenha.textContent = "3. Digite Sua Senha *";
-        inputSenha.placeholder = "Sua senha cadastrada";
+        dica.textContent = "Conta já cadastrada: digite a sua senha pessoal.";
+        inputSenha.placeholder = "Digite sua senha *";
         btn.textContent = "Entrar";
-        dica.innerHTML = `Acesso existente para <strong>${esc(nome)}</strong>. Digite sua senha pessoal.`;
       } else {
-        labelSenha.textContent = "3. Crie Sua Senha *";
-        inputSenha.placeholder = "Crie uma senha (mín. 4)";
+        dica.textContent = "Primeiro acesso: crie uma senha pessoal (mínimo 4 caracteres).";
+        inputSenha.placeholder = "Crie uma senha (mín. 4) *";
         btn.textContent = "Criar Senha e Entrar";
-        dica.innerHTML = `Primeiro acesso de <strong>${esc(nome)}</strong>: crie uma senha pessoal (mínimo 4 caracteres).`;
       }
     }
 
@@ -775,26 +651,25 @@
       const senha = document.getElementById("inputSenhaAluno").value;
 
       if (!turma || !nome) {
-        mostrarAviso("Seleção obrigatória", "Escolha sua <strong>turma</strong> e seu <strong>nome</strong> na lista de chamada.");
+        mostrarAviso("Seleção obrigatória", "Escolha a sua <strong>turma</strong> e o seu <strong>nome</strong> na lista de chamada.");
         return;
       }
 
       if (!senha || senha.trim().length < 4) {
-        mostrarAviso("Senha inválida", "Crie ou informe uma senha pessoal com pelo menos <strong>4 caracteres</strong>.");
+        mostrarAviso("Senha inválida", "Digite uma senha pessoal com pelo menos <strong>4 caracteres</strong>.");
         return;
       }
 
       const k = chaveAluno(turma, nome);
-      const senhaLimpa = senha.trim();
       const senhaSalva = state.credenciaisAlunos[k];
 
       if (!senhaSalva) {
-        state.credenciaisAlunos[k] = senhaLimpa;
+        state.credenciaisAlunos[k] = senha.trim();
         if (!state.progressoPorAluno[k]) {
           state.progressoPorAluno[k] = progressoVazio();
         }
-      } else if (senhaSalva !== senhaLimpa) {
-        mostrarAviso("Senha incorreta", "A senha informada não corresponde à senha cadastrada para este aluno.");
+      } else if (senhaSalva !== senha.trim()) {
+        mostrarAviso("Senha incorreta", "A senha informada não confere com a senha cadastrada para este aluno.");
         return;
       }
 
@@ -827,16 +702,15 @@
 
       const media = calcularMediaGeral();
       document.getElementById("resumoNome").textContent = state.alunoAtivo.nome;
-      document.getElementById("resumoTurma").textContent = `Turma: ${state.alunoAtivo.turma}`;
+      document.getElementById("resumoTurma").textContent = state.alunoAtivo.turma;
       document.getElementById("resumoMedia").textContent = media !== null
-        ? `Média: ${media.toFixed(1)} / 10`
-        : "Média: Aguardando quizzes";
+        ? `Média Geral: ${media.toFixed(1)} / 10`
+        : "Média Geral: Aguardando quizzes";
     }
 
-    // PRÉ-REQUISITOS E LIBERAÇÃO DO QUIZ
     function exigirAlunoIdentificado() {
       if (!state.alunoAtivo) {
-        mostrarAviso("Identifique-se primeiro", "Selecione sua <strong>turma</strong>, seu <strong>nome</strong> na chamada e entre com sua senha pessoal.");
+        mostrarAviso("Identifique-se primeiro", "Selecione a sua <strong>turma</strong>, o seu <strong>nome</strong> e entre com a sua senha no topo da página.");
         return false;
       }
       return true;
@@ -844,10 +718,8 @@
 
     function marcarEtapa(trilhaId, campo) {
       if (!exigirAlunoIdentificado()) return;
-      const k = chaveAluno(state.alunoAtivo.turma, state.alunoAtivo.nome);
       const prog = getProgressoAtivo();
       prog[trilhaId][campo] = true;
-      state.progressoPorAluno[k] = prog;
       saveState();
       renderIdentificacao();
       renderTrilhas();
@@ -859,7 +731,6 @@
       return !!(p && p.videoVisto && p.cursoFeito && p.diplomaPostado);
     }
 
-    // RENDERIZAÇÃO DAS TRILHAS E QUIZ
     function renderAbasTrilhas() {
       const abasEl = document.getElementById("abasTrilhas");
       const prog = getProgressoAtivo();
@@ -868,10 +739,10 @@
         const cfg = state.trilhasConfig.find(c => c.id === t.id) || t;
         const p = prog[t.id] || progressoVazio()[t.id];
         const ativa = state.activeTrilhaId === t.id;
-        const concluida = state.alunoAtivo && typeof p.nota === "number";
+        const feita = state.alunoAtivo && typeof p.nota === "number";
 
         return `
-          <button type="button" onclick="selecionarTrilha('${t.id}')"
+          <button onclick="selecionarTrilha('${t.id}')"
             class="p-3.5 rounded-2xl border text-left transition cursor-pointer ${
               ativa
                 ? "bg-[#004785] text-white border-[#004785] shadow-sm"
@@ -880,11 +751,11 @@
             <div class="flex items-center justify-between gap-2 text-[11px] font-extrabold uppercase">
               <span class="${ativa ? "text-blue-200" : "text-[#004785]"}">${esc(t.abaTitulo)}</span>
               <span class="px-2 py-0.5 rounded-full ${
-                concluida
+                feita
                   ? (ativa ? "bg-emerald-400 text-slate-950" : "bg-emerald-100 text-emerald-800")
                   : (ativa ? "bg-white/20 text-white" : "bg-slate-100 text-slate-600")
               }">
-                ${concluida ? `Nota ${p.nota.toFixed(1)}` : "Pendente"}
+                ${feita ? `Nota ${p.nota.toFixed(1)}` : "Pendente"}
               </span>
             </div>
             <div class="font-extrabold text-xs sm:text-sm mt-1 leading-snug">${esc(cfg.titulo)}</div>
@@ -905,7 +776,7 @@
 
       if (!linkLimpo) {
         return `<div class="p-4 rounded-xl bg-slate-100 border border-dashed border-slate-300 text-xs text-slate-600">
-          Vídeo do YouTube não configurado para esta trilha.
+          Link do vídeo do YouTube ainda não configurado.
         </div>`;
       }
 
@@ -914,7 +785,6 @@
           ${embedSrc ? `
             <div class="aspect-video w-full rounded-xl overflow-hidden bg-black border border-slate-200">
               <iframe src="${esc(embedSrc)}"
-                title="Vídeo da trilha no YouTube"
                 class="w-full h-full border-0"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                 referrerpolicy="strict-origin-when-cross-origin"
@@ -923,10 +793,10 @@
           ` : ""}
           <div class="p-3 rounded-xl bg-blue-50 border border-blue-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
             <span class="text-[#003366] font-semibold">
-              Link direto do vídeo no YouTube (recomendado no celular ou caso o player interno seja bloqueado):
+              No celular ou caso o player interno não carregue, abra diretamente no YouTube:
             </span>
             <a href="${esc(linkLimpo)}" target="_blank" rel="noopener noreferrer"
-              class="shrink-0 px-3.5 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white font-extrabold text-center transition">
+              class="shrink-0 px-3.5 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white font-extrabold text-center">
               Abrir Vídeo no YouTube
             </a>
           </div>
@@ -944,23 +814,23 @@
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div class="space-y-1 text-xs">
               <div class="font-extrabold ${ok ? "text-emerald-900" : "text-[#003366]"}">
-                ${ok ? "Concluído" : "Etapa 3"} — Postar o certificado no Google Drive
+                ${ok ? "Concluído" : "Etapa 3"} — Postar o certificado no Drive indicado pelo professor
               </div>
               <p class="text-slate-600">
                 Envie seu certificado na pasta do Google Drive (pelo link ou lendo o QR Code no celular) e depois confirme aqui.
               </p>
               <a href="${esc(linkSeguro)}" target="_blank" rel="noopener noreferrer"
-                class="inline-block px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-bold break-all transition">
+                class="inline-block px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-bold break-all">
                 Abrir Pasta do Drive para Postar Certificado
               </a>
               <p class="text-[11px] text-slate-500 break-all">Link: ${esc(linkSeguro)}</p>
             </div>
 
-            <button type="button" onclick="marcarEtapa('${trilhaId}', 'diplomaPostado')" ${ok ? "disabled" : ""}
+            <button onclick="marcarEtapa('${trilhaId}', 'diplomaPostado')" ${ok ? "disabled" : ""}
               class="shrink-0 px-3.5 py-2 rounded-xl text-xs font-extrabold ${
                 ok
                   ? "bg-emerald-600 text-white opacity-90 cursor-default"
-                  : "bg-[#004785] hover:bg-[#003366] text-white cursor-pointer transition"
+                  : "bg-[#004785] hover:bg-[#003366] text-white cursor-pointer"
               }">
               ${ok ? "Confirmado" : "Marcar Certificado Postado"}
             </button>
@@ -971,7 +841,7 @@
               onerror="this.onerror=null;this.src='${esc(qrFallback)}';"
               alt="QR Code para pasta do Google Drive de certificados"
               width="136" height="136"
-              class="w-32 h-32 rounded-lg border border-slate-200 p-1 bg-white shrink-0 object-contain" />
+              class="w-32 h-32 rounded-lg border border-slate-200 p-1 bg-white shrink-0" />
             <div class="text-xs text-slate-600 space-y-1 text-center sm:text-left">
               <div class="font-extrabold text-[#003366]">QR Code da Pasta de Certificados (Google Drive)</div>
               <p>Aponte a câmera do celular para este QR Code para abrir diretamente a pasta de envio do certificado.</p>
@@ -1000,11 +870,11 @@
             <p class="text-slate-600">${desc}</p>
             ${extraHtml}
           </div>
-          <button type="button" onclick="${onClickStr}" ${ok ? "disabled" : ""}
+          <button onclick="${onClickStr}" ${ok ? "disabled" : ""}
             class="shrink-0 px-3.5 py-2 rounded-xl text-xs font-extrabold ${
               ok
                 ? "bg-emerald-600 text-white opacity-90 cursor-default"
-                : "bg-[#004785] hover:bg-[#003366] text-white cursor-pointer transition"
+                : "bg-[#004785] hover:bg-[#003366] text-white cursor-pointer"
             }">
             ${ok ? "Confirmado" : btnLabel}
           </button>
@@ -1018,8 +888,8 @@
             <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-300 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
                 <span class="px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-extrabold uppercase">Quiz Concluído</span>
-                <h4 class="text-base font-extrabold text-emerald-950 mt-1">Gabarito e Revisão — ${esc(t.abaTitulo)}</h4>
-                <p class="text-xs text-emerald-800">Concluído em: ${esc(p.concluidaEm || "")}</p>
+                <h4 class="text-base font-extrabold text-emerald-950 mt-1">Gabarito — ${esc(t.abaTitulo)}</h4>
+                <p class="text-xs text-emerald-800">Enviado em: ${esc(p.concluidaEm || "")}</p>
               </div>
               <div class="bg-white px-4 py-2 rounded-xl border border-emerald-200 text-center">
                 <span class="text-[10px] font-bold text-slate-500 block">Sua Nota</span>
@@ -1051,12 +921,10 @@
           <div class="p-5 rounded-2xl bg-amber-50 border-2 border-amber-300 text-center space-y-1.5">
             <span class="px-2.5 py-0.5 rounded-full bg-amber-500 text-white text-[10px] font-black uppercase">Quiz Bloqueado</span>
             <h4 class="text-sm sm:text-base font-extrabold text-amber-950">
-              ${state.alunoAtivo
-                ? "Confirme as 3 etapas acima para liberar o quiz desta trilha"
-                : "Identifique-se na chamada e conclua as 3 etapas para liberar o quiz"}
+              Entre com sua conta e complete as 3 etapas para liberar o quiz
             </h4>
             <p class="text-xs text-amber-900 max-w-xl mx-auto">
-              É obrigatório estar identificado e confirmar: 1) vídeo assistido no YouTube, 2) curso concluído no SENAI Play e 3) certificado postado no Google Drive.
+              É obrigatório confirmar que você assistiu ao vídeo no YouTube, concluiu o curso no SENAI Play e postou o certificado no Drive indicado pelo professor.
             </p>
           </div>
         `;
@@ -1064,7 +932,7 @@
         quizSectionHtml = `
           <div class="space-y-4">
             <div class="p-3 rounded-xl bg-blue-50 border border-blue-200 text-xs text-[#003366] font-bold">
-              Quiz Liberado! Responda às ${t.questoes.length} questões abaixo para calcular sua nota (0,0 a 10,0).
+              Quiz Liberado! Responda às ${t.questoes.length} questões abaixo para registrar sua nota nesta trilha.
             </div>
             <div class="space-y-3">
               ${t.questoes.map((q, idx) => `
@@ -1072,7 +940,7 @@
                   <p class="text-xs sm:text-sm font-bold text-slate-900">${idx + 1}. ${esc(q.pergunta)}</p>
                   <div class="space-y-1.5">
                     ${q.opcoes.map((op, opIdx) => `
-                      <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-white border border-slate-200 hover:border-[#004785] cursor-pointer text-xs sm:text-sm transition">
+                      <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-white border border-slate-200 hover:border-[#004785] cursor-pointer text-xs sm:text-sm">
                         <input type="radio" name="q_${t.id}_${q.id}" value="${opIdx}" class="mt-1" />
                         <span>${esc(op)}</span>
                       </label>
@@ -1082,8 +950,8 @@
               `).join("")}
             </div>
             <div class="flex justify-end">
-              <button type="button" onclick="enviarQuiz('${t.id}')"
-                class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm shadow cursor-pointer transition">
+              <button onclick="enviarQuiz('${t.id}')"
+                class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm shadow cursor-pointer">
                 Enviar Quiz e Calcular Nota
               </button>
             </div>
@@ -1100,18 +968,18 @@
           </div>
 
           <div class="space-y-2">
-            <h3 class="text-sm font-extrabold text-[#003366]">1. Vídeo da Trilha (YouTube)</h3>
+            <h3 class="text-sm font-extrabold text-[#003366]">1. Vídeo de Treinamento (YouTube)</h3>
             ${renderVideoBloco(cfg.videoUrl)}
           </div>
 
           <div class="space-y-2.5 pt-2">
-            <h3 class="text-sm font-extrabold text-[#003366]">2. Etapas Obrigatórias para Liberar o Quiz</h3>
+            <h3 class="text-sm font-extrabold text-[#003366]">2. Pré-requisitos Obrigatórios para Liberar o Quiz</h3>
 
             ${etapaCard(
               p.videoVisto,
               1,
               "Assistir ao vídeo no YouTube",
-              "Assista ao vídeo desta trilha e marque a confirmação ao lado.",
+              "Assista ao vídeo de treinamento desta trilha e marque a confirmação ao lado.",
               "Marcar Vídeo Assistido",
               `marcarEtapa('${t.id}', 'videoVisto')`
             )}
@@ -1120,10 +988,10 @@
               p.cursoFeito,
               2,
               `Fazer o curso no SENAI Play (${esc(cfg.cursoNome)})`,
-              "Acesse a plataforma SENAI Play, conclua o curso indicado e marque quando finalizar.",
+              "Acesse a plataforma SENAI Play, realize o curso indicado e marque quando concluir.",
               "Marcar Curso Concluído",
               `marcarEtapa('${t.id}', 'cursoFeito')`,
-              `<a href="${esc(cursoLink)}" target="_blank" rel="noopener noreferrer" class="inline-block px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold transition">Ir para o SENAI Play</a>`
+              `<a href="${esc(cursoLink)}" target="_blank" rel="noopener noreferrer" class="inline-block px-3 py-1 rounded-lg bg-emerald-600 text-white font-bold">Ir para o SENAI Play</a>`
             )}
 
             ${renderDriveEtapaCard(t.id, p.diplomaPostado, driveLink)}
@@ -1140,7 +1008,7 @@
     function enviarQuiz(trilhaId) {
       if (!exigirAlunoIdentificado()) return;
       if (!quizLiberado(trilhaId)) {
-        mostrarAviso("Quiz Bloqueado", "Conclua as 3 etapas obrigatórias antes de enviar o quiz.");
+        mostrarAviso("Quiz Bloqueado", "Conclua as 3 etapas (vídeo, curso no SENAI Play e certificado no Drive) antes de enviar o quiz.");
         return;
       }
 
@@ -1153,7 +1021,7 @@
       for (const q of t.questoes) {
         const marcada = document.querySelector(`input[name="q_${t.id}_${q.id}"]:checked`);
         if (!marcada) {
-          mostrarAviso("Questões incompletas", "Responda a todas as 5 perguntas do quiz antes de enviar.");
+          mostrarAviso("Questões incompletas", "Responda a todas as perguntas do quiz antes de enviar.");
           return;
         }
         const val = Number(marcada.value);
@@ -1162,7 +1030,6 @@
       }
 
       const nota = Number(((acertos / t.questoes.length) * 10).toFixed(1));
-      const k = chaveAluno(state.alunoAtivo.turma, state.alunoAtivo.nome);
       const prog = getProgressoAtivo();
       prog[trilhaId] = {
         ...prog[trilhaId],
@@ -1170,7 +1037,6 @@
         respostas,
         concluidaEm: new Date().toLocaleString("pt-BR")
       };
-      state.progressoPorAluno[k] = prog;
 
       saveState();
       renderIdentificacao();
@@ -1182,17 +1048,12 @@
       );
     }
 
-    // ABA MEU DESEMPENHO
     function renderBoletim() {
       const box = document.getElementById("boletimCertificadoCard");
       const aluno = state.alunoAtivo;
 
       if (!aluno) {
-        box.innerHTML = `
-          <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-950">
-            Selecione sua turma e seu nome na chamada no topo da página para consultar seu desempenho e notas.
-          </div>
-        `;
+        box.innerHTML = `<p class="text-sm text-slate-600">Selecione a sua turma e o seu nome na identificação para visualizar seu boletim de notas e comprovante de conclusão.</p>`;
         return;
       }
 
@@ -1201,15 +1062,14 @@
         const cfg = state.trilhasConfig.find(c => c.id === t.id) || t;
         const p = prog[t.id];
         const feita = typeof p.nota === "number";
-
         return `
           <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
             <div>
               <strong class="text-sm text-[#003366]">${esc(cfg.titulo)}</strong>
               <p class="text-slate-600 mt-0.5">
-                Vídeo: ${p.videoVisto ? "Concluído" : "Pendente"} •
-                SENAI Play: ${p.cursoFeito ? "Concluído" : "Pendente"} •
-                Certificado no Drive: ${p.diplomaPostado ? "Postado" : "Pendente"}
+                Vídeo: ${p.videoVisto ? "OK" : "Pendente"} •
+                SENAI Play: ${p.cursoFeito ? "OK" : "Pendente"} •
+                Certificado no Drive: ${p.diplomaPostado ? "OK" : "Pendente"}
               </p>
             </div>
             <span class="px-3 py-1 rounded-xl font-black text-sm ${feita ? "bg-emerald-100 text-emerald-800" : "bg-slate-200 text-slate-600"}">
@@ -1226,18 +1086,17 @@
         <div class="flex flex-wrap items-start justify-between gap-3 border-b border-slate-200 pb-4">
           <div>
             <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-[#004785] text-[10px] font-black uppercase">
-              SENAI • Gestão da Produção, Operações e Logística
+              SENAI • Registro de Jornada &amp; Notas
             </span>
             <h2 class="text-xl font-extrabold text-[#003366] mt-1">
-              ${todasFeitas ? "Comprovante de Conclusão das 3 Trilhas" : "Meu Desempenho nas Trilhas"}
+              ${todasFeitas ? "Comprovante de Conclusão da Jornada" : "Boletim Parcial da Jornada"}
             </h2>
             <p class="text-xs text-slate-600 mt-1">
               <strong>Aprendiz:</strong> ${esc(aluno.nome)} • <strong>Turma:</strong> ${esc(aluno.turma)}
             </p>
           </div>
           <div class="flex gap-2 no-print">
-            <button type="button" onclick="window.print()"
-              class="px-4 py-2 rounded-xl bg-[#004785] hover:bg-[#003366] text-white font-bold text-xs cursor-pointer transition">
+            <button onclick="window.print()" class="px-4 py-2 rounded-xl bg-[#004785] text-white font-bold text-xs cursor-pointer">
               Imprimir / Salvar PDF
             </button>
           </div>
@@ -1246,24 +1105,20 @@
         <div class="space-y-2.5">${linhas}</div>
 
         <div class="p-4 rounded-2xl bg-[#003366] text-white flex items-center justify-between">
-          <span class="text-xs sm:text-sm font-bold">Média Geral das 3 Trilhas</span>
+          <span class="text-xs sm:text-sm font-bold">Média Final das 3 Trilhas</span>
           <strong class="text-2xl font-black text-amber-300">
-            ${media !== null ? `${media.toFixed(1)} / 10` : "—"}
+            ${media !== null ? `${media.toFixed(1)} / 10` : "0,0 / 10"}
           </strong>
         </div>
       `;
     }
 
-    // ABA DO PROFESSOR (SENHA NÃO EXIBIDA NA TELA)
     function entrarProfessor() {
-      const digitada = (document.getElementById("inputSenhaProf").value || "").trim();
-      const senhaCorreta = (state.senhaProfessor || SENHA_PROFESSOR_PADRAO).trim();
-
-      if (digitada !== senhaCorreta) {
+      const digitada = document.getElementById("inputSenhaProf").value.trim();
+      if (digitada !== state.senhaProfessor) {
         mostrarAviso("Senha incorreta", "Verifique a senha do professor e tente novamente.");
         return;
       }
-
       state.professorLogado = true;
       document.getElementById("inputSenhaProf").value = "";
       saveState();
@@ -1276,26 +1131,12 @@
       renderProfessor();
     }
 
-    function abrirModalSenhaProfessor() {
-      document.getElementById("inputNovaSenhaProf").value = "";
-      document.getElementById("erroNovaSenhaProf").classList.add("hidden");
-      document.getElementById("senhaModal").classList.remove("hidden");
-    }
-
-    function fecharModalSenhaProfessor() {
-      document.getElementById("senhaModal").classList.add("hidden");
-    }
-
-    function confirmarNovaSenhaProfessor() {
-      const nova = (document.getElementById("inputNovaSenhaProf").value || "").trim();
-      if (!nova || nova.length < 4) {
-        document.getElementById("erroNovaSenhaProf").classList.remove("hidden");
-        return;
-      }
-      state.senhaProfessor = nova;
+    function alterarSenhaProfessor() {
+      const nova = prompt("Digite a nova senha do professor (mínimo 4 caracteres):");
+      if (!nova || nova.trim().length < 4) return;
+      state.senhaProfessor = nova.trim();
       saveState();
-      fecharModalSenhaProfessor();
-      mostrarAviso("Senha atualizada", "A nova senha do professor foi salva com sucesso.");
+      mostrarAviso("Senha atualizada", "A nova senha do professor foi guardada.");
     }
 
     function salvarConfigProfessor() {
@@ -1309,7 +1150,7 @@
       }));
       saveState();
       renderTrilhas();
-      mostrarAviso("Configurações salvas", "Os títulos, links do YouTube, cursos do SENAI Play, pasta do Drive e QR Codes foram atualizados.");
+      mostrarAviso("Configurações salvas", "Os links de vídeo (YouTube), curso (SENAI Play), pasta do Drive e QR Codes foram atualizados neste navegador.");
     }
 
     function renderProfessor() {
@@ -1365,16 +1206,9 @@
       }).join("");
     }
 
-    // Inicialização segura da interface
-    try {
-      renderIdentificacao();
-      renderTrilhas();
-    } catch (err) {
-      console.error("Erro na inicialização:", err);
-      state = criarEstadoPadrao();
-      renderIdentificacao();
-      renderTrilhas();
-    }
+    // INICIALIZAÇÃO
+    renderIdentificacao();
+    renderTrilhas();
   </script>
 </body>
 </html>

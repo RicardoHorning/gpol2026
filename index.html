@@ -28,7 +28,7 @@
       }
     }
 
-    /* Oculta elementos interativos e barras ao imprimir ou exportar para PDF */
+    /* Oculta controles interativos e barras ao imprimir ou salvar em PDF */
     @media print {
       .no-print {
         display: none !important;
@@ -41,7 +41,7 @@
 </head>
 <body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col">
 
-  <!-- CABEÇALHO SENAI E NAVEGAÇÃO PRINCIPAL -->
+  <!-- CABEÇALHO INSTITUCIONAL E NAVEGAÇÃO PRINCIPAL -->
   <header class="bg-gradient-to-r from-[#002855] via-[#004785] to-[#0066B3] text-white shadow-md sticky top-0 z-30 no-print">
     <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
       <div class="flex items-center gap-3">
@@ -53,12 +53,12 @@
             Gestão da Produção, Operações e Logística
           </h1>
           <p class="text-[11px] sm:text-xs text-blue-100">
-            Jornada de Treinamento em 3 Trilhas • Vídeo + SENAI Play + Certificado no Drive + Quiz
+            Jornada de Treinamento em 3 Trilhas • Vídeo (YouTube) + SENAI Play + Certificado no Drive + Quiz
           </p>
         </div>
       </div>
 
-      <nav aria-label="Abas principais" class="flex flex-wrap items-center gap-2">
+      <nav aria-label="Navegação principal" class="flex flex-wrap items-center gap-2">
         <button type="button" onclick="setMainView('aluno')" id="navBtnAluno"
           class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-white text-[#004785] shadow cursor-pointer transition">
           Trilhas &amp; Quiz
@@ -77,7 +77,7 @@
 
   <main class="max-w-6xl w-full mx-auto px-4 py-5 flex-1 space-y-5">
 
-    <!-- IDENTIFICAÇÃO DO ALUNO POR TURMA, CHAMADA E SENHA PESSOAL -->
+    <!-- IDENTIFICAÇÃO DO APRENDIZ POR TURMA, CHAMADA E SENHA PESSOAL -->
     <section id="alunoIdentificacaoBox" class="bg-white rounded-2xl p-4 sm:p-5 shadow-xs border border-slate-200 no-print">
       <div id="alunoFormView" class="space-y-3">
         <div>
@@ -93,8 +93,8 @@
             <select id="selectTurma" onchange="atualizarListaAlunos()"
               class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-[#004785] outline-none">
               <option value="">Selecione a turma...</option>
-              <option value="APB-V-G00270/2025">APB-V-G00270/2025</option>
-              <option value="APB-V-G00220/2026">APB-V-G00220/2026</option>
+              <option value="APB-V-G00270/2025">APB-V-G00270/2025 (Turma 270)</option>
+              <option value="APB-V-G00220/2026">APB-V-G00220/2026 (Turma 220)</option>
             </select>
           </div>
 
@@ -124,11 +124,11 @@
         </div>
 
         <p id="dicaSenhaAluno" class="text-xs text-slate-500">
-          Selecione a turma e o nome na chamada para criar ou validar sua senha pessoal.
+          Escolha turma e nome na chamada para criar ou validar sua senha pessoal.
         </p>
       </div>
 
-      <!-- Resumo da sessão do aluno autenticado -->
+      <!-- Resumo quando o aluno está autenticado -->
       <div id="alunoResumoLogado" class="hidden flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div class="space-y-1">
           <div class="flex flex-wrap items-center gap-2">
@@ -137,7 +137,7 @@
             <span id="resumoTurma" class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-xs font-bold"></span>
             <span id="resumoMedia" class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-black">Média: —</span>
           </div>
-          <p class="text-xs text-slate-500">Acesso autenticado com senha pessoal. Trilhas compartilhadas entre as turmas.</p>
+          <p class="text-xs text-slate-500">Sessão ativa neste dispositivo com trilhas compartilhadas entre as turmas.</p>
         </div>
 
         <button type="button" onclick="sairAluno()"
@@ -178,7 +178,7 @@
         <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-xs border border-slate-200 flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 class="text-base sm:text-lg font-extrabold text-[#003366]">Configuração das 3 Trilhas (YouTube • SENAI Play • Drive)</h2>
-            <p class="text-xs text-slate-500">As trilhas são compartilhadas entre as turmas e atualizam links e QR Codes.</p>
+            <p class="text-xs text-slate-500">As trilhas são compartilhadas entre as turmas e normalizam links e QR Codes automaticamente.</p>
           </div>
           <div class="flex flex-wrap gap-2">
             <button type="button" onclick="salvarConfigProfessor()"
@@ -202,7 +202,7 @@
 
   </main>
 
-  <!-- MODAL DE AVISO (SUBSTITUI ALERT) -->
+  <!-- MODAL DE AVISO -->
   <div id="avisoModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4 no-print">
     <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-xl border border-slate-200 space-y-3 fade-in">
       <h3 id="avisoTitulo" class="text-base font-extrabold text-[#003366]">Aviso</h3>
@@ -239,11 +239,29 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "senai_gpol_3trilhas_defensivo_v1";
+    const STORAGE_KEY = "senai_gpol_3trilhas_github_v3";
     const SENHA_PROFESSOR_PADRAO = "SENAI2026";
     const DRIVE_PADRAO = "https://drive.google.com/drive/folders/1Rd7ZTqv8DqfS0lR5qTFWQI6nQrYtNbuY?usp=sharing";
 
-    // Chamada oficial por turma (Vitória Alves Olinda excluída da turma APB-V-G00270/2025)
+    /**
+     * Normaliza URLs removendo protocolos duplicados (ex.: https://https://)
+     * e garantindo o prefixo https:// quando necessário.
+     */
+    function normalizarUrl(url, fallback = "") {
+      let limpo = (url || "").trim();
+      if (!limpo) return fallback;
+      while (/^https?:\/\/https?:\/\//i.test(limpo)) {
+        limpo = limpo.replace(/^https?:\/\//i, "");
+      }
+      if (!/^https?:\/\//i.test(limpo)) {
+        limpo = `https://${limpo}`;
+      }
+      return limpo;
+    }
+
+    // Listas oficiais de chamada:
+    // APB-V-G00270/2025: 17 alunos (Vitória Alves Olinda removida)
+    // APB-V-G00220/2026: 25 alunos
     const CHAMADA_TURMAS = {
       "APB-V-G00270/2025": [
         "Amanda dos Santos Queiroz",
@@ -293,7 +311,7 @@
       ]
     };
 
-    // Trilhas compartilhadas entre as turmas com links padrão de vídeo, SENAI Play e Drive
+    // 3 trilhas compartilhadas entre todas as turmas
     const TRILHAS_BASE = [
       {
         id: "trilha_1",
@@ -302,8 +320,8 @@
         temas: "Temas 1, 2 e 6 — Processos, Cadeia de Suprimentos & Fluxos, Sistemas Produtivos",
         resumo: "Compreenda entradas, transformação e saídas, os fluxos da cadeia de suprimentos e as características dos sistemas produtivos.",
         videoUrl: "https://youtu.be/f8vyxulH7_w",
-        cursoNome: "Fundamentos de Logística para os Negócios (SENAI Play)",
-        cursoUrl: "https://play.senai.br/",
+        cursoNome: "Curso SENAI Play — Jornada 1",
+        cursoUrl: "https://play.senai.br/curso/9fa6d423-34b9-11f0-8b99-96b9b09bc812",
         driveUrl: DRIVE_PADRAO,
         questoes: [
           {
@@ -332,7 +350,7 @@
             id: "t1q3",
             pergunta: "Qual característica define melhor a produção em lotes?",
             opcoes: [
-              "Fabricação de quantidades agrupadas de um item, exigindo ajuste/preparação (setup) entre lotes diferentes.",
+              "Fabricação de quantidades agrupadas de um item, exigindo preparação/ajuste (setup) entre lotes diferentes.",
               "Produção única e exclusiva sem repetição nem programação.",
               "Ausência total de programação ou controle de tempo."
             ],
@@ -370,8 +388,8 @@
         temas: "Temas 3 e 4 — Conferência, Endereçamento, Inventário, FIFO, FEFO e Curva ABC",
         resumo: "Aplique conferência no recebimento, endereçamento, inventário e regras de giro (FIFO e FEFO) com apoio da Curva ABC.",
         videoUrl: "https://youtu.be/vTnLg2885pg",
-        cursoNome: "Gestão de Estoques e Armazenagem (SENAI Play)",
-        cursoUrl: "https://play.senai.br/",
+        cursoNome: "Logística 4.0 na Cadeia de Suprimentos (SENAI Play)",
+        cursoUrl: "https://play.senai.br/curso/logistica-4.0-na-cadeia-de-suprimentos",
         driveUrl: DRIVE_PADRAO,
         questoes: [
           {
@@ -438,8 +456,8 @@
         temas: "Tema 5 — Separação, Embalagem, Expedição, Transporte, Distribuição e Operação 5.0",
         resumo: "Integre separação, embalagem, conferência na expedição, transporte/distribuição e os princípios da Operação 5.0.",
         videoUrl: "https://youtu.be/9ZhWYyTuEBE",
-        cursoNome: "Logística de Distribuição e Expedição (SENAI Play)",
-        cursoUrl: "https://play.senai.br/",
+        cursoNome: "Logística 4.0 e o Futuro: Digital Twin e Metaverso (SENAI Play)",
+        cursoUrl: "https://play.senai.br/curso/logistica-4.0-e-o-futuro:-digital-twin-e-metaverso",
         driveUrl: DRIVE_PADRAO,
         questoes: [
           {
@@ -529,9 +547,8 @@
     }
 
     /**
-     * Carrega o estado do localStorage de forma defensiva: se os dados estiverem
-     * corrompidos ou inválidos, limpa a chave e retorna um estado padrão íntegro
-     * para nunca bloquear alunos ou professor.
+     * Carrega o estado do localStorage de forma defensiva para nunca travar o acesso
+     * caso haja dados corrompidos ou antigos.
      */
     function loadState() {
       const defaults = criarEstadoPadrao();
@@ -577,10 +594,10 @@
           return {
             id: tb.id,
             titulo: (typeof saved.titulo === "string" && saved.titulo.trim()) ? saved.titulo.trim() : tb.titulo,
-            videoUrl: (typeof saved.videoUrl === "string" && saved.videoUrl.trim()) ? saved.videoUrl.trim() : tb.videoUrl,
+            videoUrl: normalizarUrl(saved.videoUrl, tb.videoUrl),
             cursoNome: (typeof saved.cursoNome === "string" && saved.cursoNome.trim()) ? saved.cursoNome.trim() : tb.cursoNome,
-            cursoUrl: (typeof saved.cursoUrl === "string" && saved.cursoUrl.trim()) ? saved.cursoUrl.trim() : tb.cursoUrl,
-            driveUrl: (typeof saved.driveUrl === "string" && saved.driveUrl.trim()) ? saved.driveUrl.trim() : tb.driveUrl
+            cursoUrl: normalizarUrl(saved.cursoUrl, tb.cursoUrl),
+            driveUrl: normalizarUrl(saved.driveUrl, tb.driveUrl)
           };
         });
 
@@ -594,7 +611,7 @@
           trilhasConfig: configs
         };
       } catch (err) {
-        console.warn("Dados locais inválidos detectados; restaurando estado padrão:", err);
+        console.warn("Falha ao ler localStorage; restaurando estado padrão:", err);
         try {
           localStorage.removeItem(STORAGE_KEY);
         } catch (_) {}
@@ -608,7 +625,7 @@
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       } catch (err) {
-        console.warn("Não foi possível salvar no localStorage:", err);
+        console.warn("Falha ao gravar localStorage:", err);
       }
     }
 
@@ -657,7 +674,7 @@
     }
 
     function parseYoutubeEmbed(url) {
-      const limpo = (url || "").trim();
+      const limpo = normalizarUrl(url, "");
       if (!limpo) return "";
       const m = limpo.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
       return m && m[1] ? `https://www.youtube.com/embed/${m[1]}?rel=0&playsinline=1` : "";
@@ -734,7 +751,7 @@
         btn.textContent = "Entrar na Jornada";
         dica.textContent = turma
           ? `Turma ${turma} selecionada. Escolha seu nome na chamada.`
-          : "Selecione a turma e o nome na chamada para criar ou validar sua senha pessoal.";
+          : "Escolha turma e nome na chamada para criar ou validar sua senha pessoal.";
         return;
       }
 
@@ -883,7 +900,7 @@
     }
 
     function renderVideoBloco(videoUrl) {
-      const linkLimpo = (videoUrl || "").trim();
+      const linkLimpo = normalizarUrl(videoUrl, "");
       const embedSrc = parseYoutubeEmbed(linkLimpo);
 
       if (!linkLimpo) {
@@ -918,8 +935,9 @@
     }
 
     function renderDriveEtapaCard(trilhaId, ok, driveLink) {
-      const qrSrc = qrCodeUrl(driveLink, 150);
-      const qrFallback = qrCodeFallbackUrl(driveLink, 150);
+      const linkSeguro = normalizarUrl(driveLink, DRIVE_PADRAO);
+      const qrSrc = qrCodeUrl(linkSeguro, 150);
+      const qrFallback = qrCodeFallbackUrl(linkSeguro, 150);
 
       return `
         <div class="p-4 rounded-xl border ${ok ? "border-emerald-300 bg-emerald-50/60" : "border-slate-200 bg-slate-50"} space-y-3">
@@ -931,11 +949,11 @@
               <p class="text-slate-600">
                 Envie seu certificado na pasta do Google Drive (pelo link ou lendo o QR Code no celular) e depois confirme aqui.
               </p>
-              <a href="${esc(driveLink)}" target="_blank" rel="noopener noreferrer"
+              <a href="${esc(linkSeguro)}" target="_blank" rel="noopener noreferrer"
                 class="inline-block px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-bold break-all transition">
                 Abrir Pasta do Drive para Postar Certificado
               </a>
-              <p class="text-[11px] text-slate-500 break-all">Link: ${esc(driveLink)}</p>
+              <p class="text-[11px] text-slate-500 break-all">Link: ${esc(linkSeguro)}</p>
             </div>
 
             <button type="button" onclick="marcarEtapa('${trilhaId}', 'diplomaPostado')" ${ok ? "disabled" : ""}
@@ -970,8 +988,8 @@
       const cfg = state.trilhasConfig.find(x => x.id === t.id) || t;
       const p = state.alunoAtivo ? getProgressoAtivo()[t.id] : progressoVazio()[t.id];
       const liberado = quizLiberado(t.id);
-      const cursoLink = (cfg.cursoUrl || "").trim() || "https://play.senai.br/";
-      const driveLink = (cfg.driveUrl || "").trim() || DRIVE_PADRAO;
+      const cursoLink = normalizarUrl(cfg.cursoUrl, t.cursoUrl);
+      const driveLink = normalizarUrl(cfg.driveUrl, DRIVE_PADRAO);
 
       const etapaCard = (ok, num, titulo, desc, btnLabel, onClickStr, extraHtml = "") => `
         <div class="p-3.5 rounded-xl border ${ok ? "border-emerald-300 bg-emerald-50/60" : "border-slate-200 bg-slate-50"} flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -1284,10 +1302,10 @@
       state.trilhasConfig = TRILHAS_BASE.map(t => ({
         id: t.id,
         titulo: (document.getElementById(`cfg_titulo_${t.id}`)?.value || "").trim() || t.titulo,
-        videoUrl: (document.getElementById(`cfg_video_${t.id}`)?.value || "").trim() || t.videoUrl,
+        videoUrl: normalizarUrl(document.getElementById(`cfg_video_${t.id}`)?.value, t.videoUrl),
         cursoNome: (document.getElementById(`cfg_cursonome_${t.id}`)?.value || "").trim() || t.cursoNome,
-        cursoUrl: (document.getElementById(`cfg_cursourl_${t.id}`)?.value || "").trim() || t.cursoUrl,
-        driveUrl: (document.getElementById(`cfg_drive_${t.id}`)?.value || "").trim() || DRIVE_PADRAO
+        cursoUrl: normalizarUrl(document.getElementById(`cfg_cursourl_${t.id}`)?.value, t.cursoUrl),
+        driveUrl: normalizarUrl(document.getElementById(`cfg_drive_${t.id}`)?.value, DRIVE_PADRAO)
       }));
       saveState();
       renderTrilhas();
